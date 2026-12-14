@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Legacy vs Modern System Demo — Agii Intelligence</title>
+  <meta name="description" content="Interactive side-by-side demonstration of a legacy COBOL transaction and its modern service equivalent, including parity and transition evidence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="mark"></span>Agii <b>Intelligence</b></a>
+    <nav><a href="../platform.html">Platform</a><a href="../assurance.html">Assurance</a><a href="../book-demo.html" class="nav-cta">Book a Demo</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Interactive synthetic demonstration</span>
+        <h1>See the old and new systems run together.</h1>
+        <p>Execute the same banking transaction through a COBOL-style core and a modern API service. Compare business outputs, state changes, audit events, and Reliability Mesh evidence in one screen.</p>
+      </div>
+      <div class="hero-proof">
+        <span>Source</span><strong>COBOL batch/core</strong>
+        <i></i>
+        <span>Target</span><strong>Spring-style service</strong>
+      </div>
+    </section>
+
+    <section class="control-bar" aria-label="Demo controls">
+      <label>Scenario
+        <select id="scenario">
+          <option value="payment">Customer payment posting</option>
+          <option value="overdraft">Overdraft rejection</option>
+          <option value="reversal">Payment reversal</option>
+          <option value="interest">Nightly interest accrual</option>
+        </select>
+      </label>
+      <label>Account
+        <select id="account">
+          <option value="CHK-10482">CHK-10482</option>
+          <option value="CHK-88201">CHK-88201</option>
+          <option value="SAV-44017">SAV-44017</option>
+        </select>
+      </label>
+      <label>Amount
+        <span class="money-input"><span>$</span><input id="amount" type="number" min="0.01" step="0.01" value="125.50"></span>
+      </label>
+      <label class="drift"><input id="drift" type="checkbox"><span>Inject target drift</span><small>Demonstrate failure detection</small></label>
+      <button id="run">Run both systems <span>→</span></button>
+    </section>
+
+    <section class="system-grid">
+      <article class="system legacy-system">
+        <div class="system-head">
+          <div><span class="system-label">OLD SYSTEM</span><h2>Legacy Banking Core</h2></div>
+          <div class="system-meta"><span>COBOL</span><span>VSAM</span><span>JCL</span></div>
+        </div>
+        <div class="legacy-screen">
+          <div class="terminal-title">CICS TRANSACTION: PMT1 / REGION: PROD-A</div>
+          <div class="terminal-grid">
+            <span>ACCOUNT NUMBER</span><strong id="legacyAccount">CHK-10482</strong>
+            <span>TRANSACTION</span><strong id="legacyTxn">PAYMENT POST</strong>
+            <span>AMOUNT</span><strong id="legacyAmount">00000125.50</strong>
+            <span>STATUS</span><strong id="legacyStatus" class="amber">READY</strong>
+            <span>NEW BALANCE</span><strong id="legacyBalance">00002475.50</strong>
+            <span>RETURN CODE</span><strong id="legacyCode">00</strong>
+          </div>
+          <div class="terminal-footer">PF3=EXIT &nbsp; PF5=POST &nbsp; PF9=AUDIT &nbsp; APPLID=BNKCORE1</div>
+        </div>
+        <div class="code-block">
+          <div class="code-title"><span>PAYPOST.cbl</span><span>fixed-format source</span></div>
+          <pre id="legacyCodeView"></pre>
+        </div>
+        <div class="event-list"><h3>Legacy observable events</h3><div id="legacyEvents"></div></div>
+      </article>
+
+      <div class="bridge" aria-hidden="true"><span>⇄</span><small>Reliability<br>Mesh v2</small></div>
+
+      <article class="system modern-system">
+        <div class="system-head">
+          <div><span class="system-label">NEW SYSTEM</span><h2>Modern Banking Service</h2></div>
+          <div class="system-meta"><span>REST</span><span>JAVA</span><span>EVENTS</span></div>
+        </div>
+        <div class="modern-card">
+          <div class="account-line"><div><span id="modernAccount">CHK-10482</span><small>Everyday Chequing</small></div><div class="balance"><small>Available balance</small><strong id="modernBalance">$2,475.50</strong></div></div>
+          <div class="transaction-card">
+            <span id="modernType">Payment received</span>
+            <strong id="modernAmount">+$125.50</strong>
+            <small id="modernMessage">Posted successfully · audit event emitted</small>
+          </div>
+          <div class="modern-status"><span id="modernStatusDot"></span><b id="modernStatus">Ready to run</b><small id="modernRequest">POST /v1/accounts/{id}/payments</small></div>
+        </div>
+        <div class="code-block light-code">
+          <div class="code-title"><span>API response</span><span>application/json</span></div>
+          <pre id="modernCodeView"></pre>
+        </div>
+        <div class="event-list"><h3>Modern observable events</h3><div id="modernEvents"></div></div>
+      </article>
+    </section>
+
+    <section class="evidence" id="evidence">
+      <div class="evidence-head">
+        <div><span class="eyebrow">Reliability Mesh evidence</span><h2 id="verdictTitle">Ready for comparison</h2><p id="verdictText">Run both systems to compare outputs and transition behavior.</p></div>
+        <div id="verdictBadge" class="verdict neutral"><span></span>NOT RUN</div>
+      </div>
+      <div class="evidence-grid">
+        <div class="evidence-card"><span>Extensional equivalence</span><strong id="extensional">—</strong><small>Outputs, state, audit records, errors</small></div>
+        <div class="evidence-card"><span>Transition relation</span><strong id="bisimulation">—</strong><small>Bounded weak bisimulation trace</small></div>
+        <div class="evidence-card"><span>Rules compared</span><strong id="rulesCount">0 / 4</strong><small>Source-linked decision rules</small></div>
+        <div class="evidence-card"><span>Observation model</span><strong>Payment v1</strong><small>Approved synthetic scenario boundary</small></div>
+      </div>
+      <div class="comparison-table">
+        <div class="comparison-row header"><span>Observable</span><span>Legacy</span><span>Modern</span><span>Result</span></div>
+        <div id="comparisonRows"></div>
+      </div>
+      <div class="trace-panel">
+        <div><h3>State transition trace</h3><p>Internal implementation steps may differ. Observable business behavior must agree.</p></div>
+        <div id="trace"></div>
+      </div>
+    </section>
+
+    <section class="rule-map">
+      <div><span class="eyebrow">Source-to-target traceability</span><h2>Business rules remain visible.</h2><p>Each target decision links back to the legacy condition it implements. This demo uses synthetic rules representative of financial transaction processing.</p></div>
+      <div id="ruleCards" class="rule-cards"></div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Demo boundary:</strong> This is an interactive synthetic demonstration, not a deployed bank system or a claim of universal equivalence. Production assurance requires client code, approved observations, control totals, fault/restart tests, parallel run, rollback rehearsal, security review, and domain-owner sign-off.
+    </section>
+  </main>
+
+  <footer><span>© 2026 Agilitas Innovations Inc.</span><a href="../assurance.html">Read the assurance methodology</a><a href="mailto:arfeen@agii.ca">arfeen@agii.ca</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
