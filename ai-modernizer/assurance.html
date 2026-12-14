@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Assurance & Benchmark Evidence — Agii Intelligence</title>
+<meta name="description" content="Measured evidence behind Agii AI Modernizer: real financial COBOL benchmark results, Reliability Mesh equivalence methods, security controls, and honest limitations.">
+<link rel="stylesheet" href="css/clean.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>Agii <span class="suffix">Intelligence</span></a>
+    <div class="nav-links">
+      <a href="platform.html">Platform</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="assurance.html">Assurance</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="../about.html">Why Agii</a>
+    </div>
+    <a href="book-demo.html" class="nav-cta">Book a Demo</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap-narrow" style="text-align:center">
+    <div class="eyebrow">Assurance & Benchmark Evidence</div>
+    <h1>Measured evidence, not modernization theatre.</h1>
+    <p class="lede" style="margin:0 auto 32px">Agii separates what has been measured from what still requires client-specific validation. The benchmark below uses real financial COBOL, while the Reliability Mesh defines how legacy and target behavior are compared before cutover.</p>
+    <div class="actions" style="justify-content:center">
+      <a href="methodology.html" class="btn btn-arrow">See the methodology</a>
+      <a href="book-demo.html" class="btn btn-outline btn-arrow">Run a controlled pilot</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="eyebrow">Real-code benchmark</div>
+    <h2>ACAS + AWS CardDemo financial COBOL.</h2>
+    <p class="lede">The benchmark contains no synthetic scale filler. ACAS is analyzed locally under its source restrictions and is not redistributed. CardDemo provides mainframe credit-card breadth across COBOL, CICS, VSAM, JCL, BMS, and security artifacts.</p>
+    <div class="stats-row" style="margin-top:40px">
+      <div class="stat-cell"><div class="num">688</div><div class="label">Real source files</div></div>
+      <div class="stat-cell"><div class="num">289,297</div><div class="label">Physical source lines</div></div>
+      <div class="stat-cell"><div class="num">633,772</div><div class="label">Copybook-expanded lines</div></div>
+    </div>
+    <div class="grid" style="margin-top:40px">
+      <div class="card"><h3>96.66% structured coverage</h3><p>665 of 688 files parsed structurally, including all 498 ACAS COBOL/copybook files. The remaining 23 BMS and assembler files are inventoried through the generic fallback, with zero hidden parser failures.</p></div>
+      <div class="card"><h3>16,737 rule candidates</h3><p>Source-linked business-rule candidates are extracted for expert review. They are candidates—not automatically certified business requirements.</p></div>
+      <div class="card"><h3>974 nodes / 4,730 edges</h3><p>The generated dependency graph namespaces nodes by source and records cross-program relationships for modernization planning and impact analysis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Reliability Mesh v2</div>
+    <h2>Two complementary equivalence methods.</h2>
+    <div class="grid" style="margin-top:40px">
+      <div class="card">
+        <h3>Extensional equivalence</h3>
+        <p>For approved scenarios, legacy and target implementations must agree on observable outputs, errors, final business state, ledger or audit writes, files, and messages. Comparisons preserve JSON types and distinguish absent values, nulls, empty strings, and numbers from numeric strings.</p>
+      </div>
+      <div class="card">
+        <h3>Strong and weak bisimulation</h3>
+        <p>Critical state machines are compared transition-by-transition in both directions. Weak bisimulation can hide internal steps only when they preserve observable behavior; hidden transitions into error states cannot be masked.</p>
+      </div>
+      <div class="card">
+        <h3>A0–A4 assurance levels</h3>
+        <p>Evidence progresses from inventory and tests to extensional comparison, bounded bisimulation, fault/restart testing, parallel run, rollback rehearsal, and independent sign-off. Money movement and regulated flows require the strongest evidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="eyebrow">Security controls</div>
+    <h2>Untrusted legacy source is treated as data.</h2>
+    <div class="pillars" style="margin-top:40px">
+      <div class="pillar"><h3>Upload hardening</h3><p>Allowlisted archive extraction, traversal and overwrite prevention, decompression limits, size ceilings, and fail-closed provenance verification.</p></div>
+      <div class="pillar"><h3>Tenant isolation</h3><p>Evidence access requires an authorized architect/admin session. Tenant identity comes from the authenticated session—not a spoofable request header.</p></div>
+      <div class="pillar"><h3>Audit integrity</h3><p>Hash-chained audit records cover event content and request context, including IP and user-agent fields, with a controlled migration path.</p></div>
+      <div class="pillar"><h3>Dependency posture</h3><p>The integrated verification tree passed its production build and reported zero known npm vulnerabilities at the time of the recorded run.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Honest limits</div>
+    <h2>What this evidence does—and does not—prove.</h2>
+    <div class="grid" style="margin-top:40px">
+      <div class="card"><h3>Bounded evidence</h3><p>A passing run proves behavior only for the supplied observation model, scenarios, bounds, and environment. It is not a universal mathematical proof of an unbounded production system.</p></div>
+      <div class="card"><h3>Generated output status</h3><p>The benchmark generated 1,645 Spring source stubs. They demonstrate traceable transformation output, but are explicitly not represented as compiled, production-ready, or equivalence-verified services.</p></div>
+      <div class="card"><h3>Cutover remains governed</h3><p>Client code requires domain-owner review, control-total reconciliation, parallel execution, operational testing, security review, rollback rehearsal, and formal approval before production cutover.</p></div>
+    </div>
+    <div class="cta" style="margin-top:48px">
+      <h2>Prove it on one controlled scope.</h2>
+      <p>Bring a module, batch stream, or high-risk workflow. Agii will return source-linked documentation, modernization evidence, risks, and a decision-ready next step.</p>
+      <a href="book-demo.html" class="btn btn-light btn-arrow">Book an evidence-led pilot</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><div class="brand" style="margin-bottom:14px"><span class="dot"></span>Agii <span class="suffix">Intelligence</span></div><p class="muted" style="font-size:0.92rem;max-width:340px">AI-native legacy modernization. A product of Agilitas Innovations Inc., Mississauga, Ontario.</p></div>
+    <div><h4>Platform</h4><ul><li><a href="platform.html">Capabilities</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="assurance.html">Assurance</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="https://agii.ca">Agii.ca</a></li><li><a href="book-demo.html">Book a Demo</a></li><li><a href="mailto:arfeen@agii.ca">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://agii.ca#privacy">Privacy</a></li><li><a href="https://agii.ca#terms">Terms</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Agilitas Innovations Inc.</span><span>arfeen@agii.ca · agii.ca</span></div>
+</footer>
+</body>
+</html>
